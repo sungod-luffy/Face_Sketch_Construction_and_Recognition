@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<AnchorPane id="AnchorPane" prefHeight="720.0" prefWidth="1200.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="thirdeye.v2.Upload_sketchController">
+    <stylesheets>
+        <URL value="@menu.css"/>
+        <URL value="@login_screen.css"/>
+        <URL value="@dashboard.css"/>
+        <URL value="@upload_sketch.css"/>
+    </stylesheets>
+    <children>
+        <VBox spacing="16.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0" AnchorPane.bottomAnchor="24.0">
+            <children>
+                <HBox spacing="8.0">
+                    <children>
+                        <Button fx:id="btnBack" text="Back" onAction="#onBack" styleClass="button toolbar-button"/>
+                        <Label text="Upload Sketch" styleClass="title"/>
+                    </children>
+                </HBox>
+                <HBox spacing="16.0">
+                    <children>
+                        <VBox spacing="10.0" prefWidth="560.0">
+                            <children>
+                                <Label text="Uploaded Sketch" styleClass="muted"/>
+                                <StackPane fx:id="dropZone" prefWidth="540.0" prefHeight="460.0" styleClass="dropzone">
+                                    <children>
+                                        <ImageView fx:id="preview" fitWidth="520.0" fitHeight="440.0" preserveRatio="true"/>
+                                        <Label fx:id="dropHint" text="Drag &amp; Drop image here or use Upload" styleClass="muted" wrapText="true" mouseTransparent="true"/>
+                                    </children>
+                                </StackPane>
+                                <TextField fx:id="filePath" promptText="No file selected" editable="false"/>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button fx:id="btnSelect" text="Upload" styleClass="button toolbar-button"/>
+                                        <Button fx:id="btnUpload" text="Search" styleClass="button toolbar-button primary"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <VBox spacing="10.0" prefWidth="560.0">
+                            <children>
+                                <Label text="Matched Face" styleClass="muted"/>
+                                <ImageView fx:id="matchedPreview" fitWidth="540.0" fitHeight="460.0" preserveRatio="true"/>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+                <ProgressBar fx:id="progress" prefWidth="1120.0" progress="0.0" visible="false"/>
+                <Label fx:id="status" textFill="WHITE"/>
+            </children>
+            <padding>
+                <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

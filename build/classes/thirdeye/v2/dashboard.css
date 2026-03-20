@@ -1,0 +1,85 @@
+/* Dashboard theme refinements */
+
+.panel {
+	/* keep background from inline for now; add depth */
+	-fx-background-insets: 0;
+	-fx-background-radius: 0;
+	-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.45), 16, 0.25, 0, 4);
+}
+
+.panel--sidebar {
+	/* darker sidebar */
+	-fx-background-color: #111827; /* gray-900 */
+}
+
+.panel--header {
+	-fx-background-color: rgba(17,24,39,0.85);
+}
+
+.panel--elements {
+	-fx-background-color: rgba(31,41,55,0.96); /* gray-800 */
+}
+
+/* Labels inside panels */
+.panel .label {
+	-fx-text-fill: rgba(255,255,255,0.92);
+}
+
+/* Icon affordances */
+.panel--sidebar ImageView {
+	-fx-opacity: 0.9;
+}
+.panel--sidebar ImageView:hover,
+.panel--elements ImageView:hover {
+	-fx-opacity: 1.0;
+	-fx-effect: dropshadow(gaussian, rgba(99,102,241,0.6), 12, 0.3, 0, 0); /* indigo glow */
+}
+
+/* Toolbar buttons in header */
+.button.toolbar-button {
+	-fx-background-radius: 6;
+	-fx-font-size: 14px;
+	-fx-font-weight: bold;
+	-fx-padding: 8 16 8 16;
+	-fx-text-fill: white;
+	-fx-cursor: hand;
+	-fx-pref-height: 32;
+	-fx-min-width: 90;
+	-fx-background-color: #374151; /* gray-700 */
+	-fx-border-color: rgba(255,255,255,0.1);
+	-fx-border-width: 1;
+	-fx-border-radius: 6;
+}
+.button.toolbar-button:hover { -fx-background-color: #4B5563; }
+.button.toolbar-button:pressed { -fx-background-color: #334155; }
+
+.button.toolbar-button.primary { -fx-background-color: linear-gradient(#1E40AF, #1E3A8A); }
+.button.toolbar-button.primary:hover { -fx-background-color: linear-gradient(#3B82F6, #2563EB); }
+.button.toolbar-button.primary:pressed { -fx-background-color: #1E3A8A; }
+
+.button.toolbar-button.danger { -fx-background-color: linear-gradient(#B91C1C, #7F1D1D); }
+.button.toolbar-button.danger:hover { -fx-background-color: linear-gradient(#DC2626, #B91C1C); }
+.button.toolbar-button.danger:pressed { -fx-background-color: #7F1D1D; }
+
+/* Focus ring for accessibility */
+.button.toolbar-button:focused {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.55), 10, 0.3, 0, 0);
+}
+
+/* Fallback: style any Button inside header even if custom classes are missing */
+.panel--header .button {
+	-fx-background-radius: 6;
+	-fx-font-size: 14px;
+	-fx-padding: 8 16 8 16;
+	-fx-text-fill: white;
+	-fx-cursor: hand;
+	-fx-background-color: #374151; /* gray-700 */
+	-fx-border-color: rgba(255,255,255,0.1);
+	-fx-border-radius: 6;
+}
+.panel--header .button:hover { -fx-background-color: #4B5563; }
+.panel--header .button:pressed { -fx-background-color: #334155; }
+
+/* Sidebar tool icons can be targeted via class as well */
+.tool-icon { -fx-opacity: 0.9; }
+.tool-icon:hover { -fx-opacity: 1.0; }

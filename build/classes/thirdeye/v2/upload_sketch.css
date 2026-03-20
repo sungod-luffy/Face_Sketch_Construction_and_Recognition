@@ -1,0 +1,28 @@
+/* Background image now comes from menu.css via .mainFxmlClass */
+
+.title {
+	-fx-text-fill: white;
+	-fx-font-size: 22px;
+	-fx-font-weight: bold;
+}
+
+.muted {
+	-fx-text-fill: rgba(255,255,255,0.85);
+}
+
+.dropzone {
+	-fx-background-color: rgba(255,255,255,0.08);
+	-fx-background-radius: 12;
+	-fx-border-color: rgba(255,255,255,0.35);
+	-fx-border-radius: 12;
+	-fx-border-style: segments(10, 15) line-cap round;
+	-fx-border-width: 2;
+	-fx-alignment: center;
+}
+
+/* Buttons inherit styling from login_screen.css for theme consistency */
+/* Option B: override to flat slate buttons on upload screen */
+/* Remove local button overrides; inherit from login_screen.css */
+.button:focused { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.55), 10, 0.3, 0, 0); }
+
+/* Inputs inherit styling from login_screen.css */

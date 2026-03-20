@@ -1,0 +1,67 @@
+@startuml ThirdEyeV2_Key_Classes
+scale max 1200x900
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam arrowColor #777
+skinparam classFontColor #111
+skinparam classBorderColor #333
+skinparam shadowing false
+skinparam nodesep 55
+skinparam ranksep 60
+
+
+
+  class MenuController <<Controller>> {
+    +initialize(url, rb)
+    +sketch(event)
+    +upload(event)
+  }
+
+  class DashboardController <<Controller>> {
+    -sketch: AnchorPane
+    -btnSave: Button
+    -btnCompare: Button
+    +initialize(url, rb)
+    +dragSketch()
+    +save_img()
+    +onCompare(event)
+    +onReset(event)
+  }
+
+  class Upload_sketchController <<Controller>> {
+    -selectedFile: File
+    -preview: ImageView
+    +initialize(url, rb)
+    +onBack()
+    +onSelectImage()
+    +onUpload()
+  }
+
+
+  class FaceMatchService <<Subsystem>> {
+    +recognize(imageOrSketch)
+    +addImage(image)
+    +createCollection(name)
+    +deleteCollection(name)
+  }
+
+class FaceCollection <<Database>> {
+  -storePath: String
+}
+
+' Key relationships
+MenuController --> DashboardController
+MenuController --> Upload_sketchController
+DashboardController --> Upload_sketchController 
+Upload_sketchController --> FaceMatchService 
+FaceMatchService --> FaceCollection
+
+' Layout hints to match sample (top -> two middle -> two bottom)
+MenuController -down[hidden]-> DashboardController
+MenuController -down[hidden]-> Upload_sketchController
+DashboardController -[hidden]right-> Upload_sketchController
+DashboardController -down[hidden]-> FaceMatchService
+Upload_sketchController -down[hidden]-> FaceMatchService
+FaceMatchService -[hidden]-> FaceCollection
+
+@enduml

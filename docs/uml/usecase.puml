@@ -1,0 +1,24 @@
+@startuml ThirdEye_v2_Use_Cases_General
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecaseBorderColor #333
+skinparam usecaseFontColor #111
+
+actor User
+
+rectangle "Face Sketch Construction and Recognition" {
+  usecase UC1 as "Login"
+  usecase UC2 as "Construct Face Sketch"
+  usecase UC3 as "Save Sketch"
+  usecase UC4 as "Face Recognition\n(Compare Image/Sketch)"
+  usecase UC5 as "Manage Face Collection"
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+
+@enduml

@@ -1,0 +1,29 @@
+@startuml End_to_End_Sequence
+' Single sequence: build sketch and recognize against collection
+skinparam shadowing false
+skinparam arrowColor #444
+skinparam ParticipantFontColor #111
+skinparam sequenceArrowThickness 1
+
+actor User
+participant "SketchConstructer" as SD
+participant "FaceRecognizer" as RZ
+participant "FaceMatchService" as FM
+database "Face Collection" as COL
+
+== Construct Sketch ==
+User -> SD: Select facial elements\n(position/size/arrange)
+SD -> User: Preview sketch
+User -> SD: Save sketch
+SD -> RZ: Open recognizer with sketch
+
+== Recognize ==
+User -> RZ: Submit sketch (or image)
+RZ -> FM: recognize(image/sketch)
+FM -> FM: Extract features
+FM -> COL: Search features
+COL --> FM: Candidate matches
+FM --> RZ: Ranked results
+RZ -> User: Display matches
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml Construct_and_Recognize_Activity
+' Single high-level activity: construct sketch and recognize against database
+skinparam shadowing false
+skinparam activityBorderColor #333
+skinparam activityBackgroundColor #F7F9FC
+skinparam ArrowColor #555
+
+start
+:Open application and navigate to Sketch Designer;
+:Compose face sketch from elements\n(head, hair, eyes, etc.);
+:Save sketch image;
+:Open Face Recognizer;
+:Provide sketch or captured image;
+:Submit to recognition service;
+:Extract features and search collection;
+if (Matches found?) then (yes)
+    :Show ranked results;
+else (no)
+    :Show "No matches found";
+endif
+stop
+
+
+@enduml
